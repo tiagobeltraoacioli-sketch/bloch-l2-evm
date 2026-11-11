@@ -629,6 +629,23 @@ fn remove_leftover_partials(pool: &Path) {
 }
 
 /// Remove spool files; a file the producer already consumed is not an error.
+/// Write one spool entry: beside, then rename, because the producer only reads complete `*.tx` files.
+///
+/// Group-readable (0640): with the kit's own RPC user the producer is another user that reaches the spool
+/// through the read group of the setgid spool directory (mode 2770). At 0600 the settler could not read the
+/// file and proved empty blocks (agent 312, F312-5). A signed transaction is public data.
+fn write_spool_file(dir: &Path, name: &str, hash_hex: &str, raw: &[u8]) -> std::io::Result<()> {
+    use std::os::unix::fs::PermissionsExt;
+    let partial = dir.join(format!(".{hash_hex}.partial"));
+    let written = std::fs::write(&partial, format!("{}\n", alloy_primitives::hex::encode(raw)))
+        .and_then(|()| std::fs::set_permissions(&partial, std::fs::Permissions::from_mode(0o640)))
+        .and_then(|()| std::fs::rename(&partial, dir.join(name)));
+    if written.is_err() {
+        let _ = std::fs::remove_file(&partial);
+    }
+    written
+}
+
 fn evict_spool(pool: &Path, names: &[std::ffi::OsString], reason: &str) {
     for name in names {
         match std::fs::remove_file(pool.join(name)) {
@@ -698,16 +715,7 @@ impl Spool {
         let meta = SpoolMeta::of(&tx);
         let evict = self.with_head(provider, |head| plan_admission(&entries, &meta, head, self.limits))??;
         evict_spool(&self.dir, &evict, "displaced at admission");
-        // Write beside, then rename: the producer only reads complete *.tx files.
-        let partial = self.dir.join(format!(".{}.partial", alloy_primitives::hex::encode(hash)));
-        let written = std::fs::write(&partial, format!("{}\n", alloy_primitives::hex::encode(tx.raw())))
-            .and_then(|()| {
-                use std::os::unix::fs::PermissionsExt;
-                std::fs::set_permissions(&partial, std::fs::Permissions::from_mode(0o600))
-            })
-            .and_then(|()| std::fs::rename(&partial, self.dir.join(&name)));
-        if let Err(error) = written {
-            let _ = std::fs::remove_file(&partial);
+        if let Err(error) = write_spool_file(&self.dir, &name, &alloy_primitives::hex::encode(hash), tx.raw()) {
             return Err(format!("txpool write failed: {error}"));
         }
         index.insert(name.into(), (Some(meta), std::time::SystemTime::now(), std::time::Instant::now(), Duration::ZERO));
@@ -2007,6 +2015,24 @@ mod tests {
         let mut none = serde_json::json!({"baseFeePerGas": ["0x1"], "reward": null});
         floor_rewards(&mut none, 256);
         assert!(none["reward"].is_null());
+    }
+
+    /// F312-5: a spooled file is readable by the spool directory's group (the producer's way in), whatever
+    /// the process umask, and a failed write leaves no partial file behind.
+    #[test]
+    fn a_spooled_file_is_group_readable_and_a_failed_write_leaves_nothing() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = tempfile::tempdir().unwrap();
+        write_spool_file(dir.path(), "ab.tx", "ab", &[0x02, 0xde, 0xad]).unwrap();
+        let path = dir.path().join("ab.tx");
+        assert_eq!(std::fs::metadata(&path).unwrap().permissions().mode() & 0o777, 0o640);
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "02dead\n");
+        assert!(!dir.path().join(".ab.partial").exists());
+        // The rename target is a directory: the write fails and the partial file is removed.
+        std::fs::create_dir(dir.path().join("cd.tx")).unwrap();
+        std::fs::write(dir.path().join("cd.tx").join("x"), b"x").unwrap();
+        assert!(write_spool_file(dir.path(), "cd.tx", "cd", &[1]).is_err());
+        assert!(!dir.path().join(".cd.partial").exists());
     }
 
     #[test]
