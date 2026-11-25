@@ -18,6 +18,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REL = HERE / 'testdata' / 'release-906336fd'
+# The release the kit installs since 2026-11-25 (test_usertx_release_20261125.py): the launch release with another
+# settled RPC. Its follower and producer are the launch release's, so the pins of those two still name this release;
+# the signing target, build.json and the settled RPC pin name the later one.
+CURRENT = HERE / 'testdata' / 'release-usertx-20261125'
 L2_COMMIT = '3d35a0f42f9b5f1a8657ee892dc3239a789a50ae'
 NATIVE = '906336fd35f157dac380523b59dee8a5a325175a'
 FLEET = '0067547f1cd8f740fa1b814361526a80be178885'
@@ -100,7 +104,7 @@ class EveryPinNamesTheRelease(unittest.TestCase):
         b = json.loads((REL / 'build.json').read_text())
         self.follower = b['sha256']['bloch-l2-native-follower']
         self.produce = b['sha256']['bloch-l2-produce-dev']
-        self.target = sha(REL / 'SHA256SUMS')
+        self.target = sha(CURRENT / 'SHA256SUMS')
 
     def test_no_kit_file_pins_the_earlier_build(self):
         for rel in PINNING:
@@ -116,7 +120,7 @@ class EveryPinNamesTheRelease(unittest.TestCase):
         self.assertEqual(pins['artifacts/bloch-l2-native-follower'], self.follower)
         self.assertEqual(pins['artifacts/bloch-l2-produce-dev'], self.produce)
         self.assertEqual(pins['release-settler-v2/bloch-l2-produce-dev'], self.produce)
-        self.assertEqual(pins['artifacts/build.json'], sha(REL / 'build.json'))
+        self.assertEqual(pins['artifacts/build.json'], sha(CURRENT / 'build.json'))
         self.assertEqual(pins['artifacts/SHA256SUMS'], self.target)
 
     def test_installers_name_the_release(self):

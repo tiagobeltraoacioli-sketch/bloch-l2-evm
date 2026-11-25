@@ -2,7 +2,9 @@
 """Read-only health monitor for the Bloch L2 mainnet (chain id 700770; devnet4 700771).
 
 Runbook: docs/MAINNET-OPS-RUNBOOK.md. Build: the next L2 build, provisional and unsigned (L2 3d35a0f4, native
-906336fd, follower d4d2b99a, produce-dev 598873ae, settled-rpc 53e88565; release bloch-l2-2026-11-17-launch-native-906336fd).
+906336fd, follower d4d2b99a, produce-dev 598873ae, settled-rpc e6c239ff of release
+bloch-l2-2026-11-25-usertx-native-906336fd, build d566b82: the launch release bloch-l2-2026-11-17-launch-native-906336fd
+with group-readable spool files; follower, producer and sequencer are the launch release's).
 
 What it reads (it never writes to a chain, holds no key and opens no keystore):
   * every L2 settled-RPC backend (`--l2-rpc NAME=URL`, repeat): eth_chainId, the `latest`, `safe` and
@@ -81,7 +83,8 @@ V2_BUILD = {
 V2_SHA256 = {
     'bloch-l2-native-follower': 'd4d2b99a20f6093cbaf2b9cebead41b3c6b4bf5aad37f2a091752746a659fe96',
     'bloch-l2-produce-dev': '598873aef6770002297a710387969218dd7d684ea8e9d8bdcf067d43123b37db',
-    'bloch-l2-settled-rpc': '53e88565c2a322f369c5f07d01fa00b11e1ef56fdb7b58c9e7af88c685eabb0d',
+    # Release bloch-l2-2026-11-25-usertx-native-906336fd (build d566b82); the launch release had 53e88565.
+    'bloch-l2-settled-rpc': 'e6c239fff09c550443b51f35f2a4feee2e54a99edf757ada0ed48804d185b2a4',
     'sequencer_mainnet.py': '15daa26fe52d0f3c39befcfc43e68b660678826973fb72ed24190339ae6b88e2',
 }
 # getchaininfo.hard_forks name -> the params.rs constant the v2 follower/producer were compiled with,

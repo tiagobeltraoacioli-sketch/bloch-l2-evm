@@ -46,6 +46,11 @@ independent check. No funds move and the L2 does not stop.
 
 ## 2. F312-5: user transactions cannot be enabled on this release
 
+**Fixed in release `bloch-l2-2026-11-25-usertx-native-906336fd`** (build d566b82, settled RPC `e6c239ff…`:
+spool files are written 0640). A host of the launch release moves with `follower-rpc/upgrade-rpc.sh`
+(`docs/L2-USER-TRANSACTIONS-RELEASE-20261125.md`). The text below describes the launch release, settled RPC
+`53e88565…`, and still holds on a host that was not upgraded.
+
 **What it is.** The settled RPC of release `926d2cf`, running as its own user
 `bloch-l2-mainnet-rpc`, writes every spool file with mode 0600. The settler is only in the file's
 group and cannot read it. The launch is deposit-only, so the spool is not used. Decision D10 (user
