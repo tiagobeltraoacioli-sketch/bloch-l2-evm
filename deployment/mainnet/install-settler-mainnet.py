@@ -121,6 +121,7 @@ LOW_BALANCE_SAT = 100_000_000  # 1 BLCH: alert (log da-funding-low) below this
 # The local fallback runs in this unit (MemoryMax=32G). Measured proof RSS at 8 threads (2026-10-30):
 # 25.5 GiB at 1.57M instructions, 45.2 GiB at 8.86M, so 32 GiB is about 4M. Larger blocks need the prover.
 LOCAL_PROVE_MAX_INSTRUCTIONS = 3_000_000
+MAX_BLOCK_GAS = 100_000  # with user transactions on; equal to the settled RPC's per-transaction limit
 
 
 def run(argv, **kw):
@@ -275,7 +276,10 @@ def configure(args):
         'acceptance_timeout_seconds': 1800, 'poll_seconds': 15, 'resubmit_seconds': 300,
         'idle_seconds': 30, 'max_consecutive_failures': 8,
         'user_transactions': '--user-transactions' in args, 'txpool_dir': str(STATE / 'txpool'),
-        'max_block_gas': 15_000_000, 'max_block_bytes': 114_688, 'max_block_txs': 128, 'min_tip_wei': 100_000_000,
+        # 100,000 gas (drill R3, agent 430): on this guest gas does not bound proving cost; at 100,000 the worst block
+        # the drill found proves within the settler's pacing interval. The settled RPC admits no transaction
+        # above the same value (K8: SPOOL_LIMITS.max_tx_gas; test_gas_budget_r3.py compares them).
+        'max_block_gas': MAX_BLOCK_GAS, 'max_block_bytes': 114_688, 'max_block_txs': 128, 'min_tip_wei': 100_000_000,
         **({'skip_idle_blocks': True, 'max_idle_seconds': int(option(args, '--max-idle-seconds', '86400')),
             'min_block_interval_seconds': int(option(args, '--min-block-interval', '0'))}
            if '--skip-idle-blocks' in args else {}),

@@ -144,6 +144,13 @@ struct SpoolLimits {
     /// (`max_block_gas`, deployment/mainnet/install-settler-mainnet.py). A
     /// transaction above it is deferred by every block and would hold its slot
     /// (and block its sender's later nonces) until the TTL without paying.
+    ///
+    /// 100,000 since 2026-11-25 (drill R3, agent 430): on this guest gas does not bound proving cost. At
+    /// the earlier budget of 15M gas the drill found a transaction shape that no prover finishes, and the
+    /// settler retries a committed block for ever. At 100,000 gas the worst block found is proved within
+    /// the settler's pacing interval. The shape and the measurements are kept with the drill's report,
+    /// outside this repository. It admits a transfer (21,000)
+    /// and a withdrawal (100,000) and nothing heavier, until a build with a proving budget.
     max_tx_gas: u64,
     /// Smallest effective priority fee per gas admitted, in wei.
     min_tip: u128,
@@ -155,7 +162,7 @@ const SPOOL_LIMITS: SpoolLimits = SpoolLimits {
     max_nonce_gap: 16,
     ttl: Duration::from_secs(3 * 3_600),
     replace_bump_percent: 10,
-    max_tx_gas: 15_000_000,
+    max_tx_gas: 100_000,
     min_tip: DEFAULT_MIN_TIP_WEI,
 };
 /// Smallest priority fee the spool admits. 0.1 gwei is 210 sat on a transfer, against about 19 sat of
@@ -168,14 +175,14 @@ const DEFAULT_MIN_TIP_WEI: u128 = 100_000_000;
 const MAX_CONCURRENT_SIMULATIONS: usize = 4;
 const SIMULATION_WAIT: Duration = Duration::from_secs(10);
 /// Gas cap of one EVM simulation: the spool's `max_tx_gas`, since no transaction
-/// can use more (the block gas limit of 30M would double the worst case). It holds
+/// can use more (the block gas limit of 30M would be 300 times the worst case). It holds
 /// for every gas path of `eth_call`, `eth_estimateGas` and `eth_createAccessList`:
 /// an explicit gas, the caller-allowance fallback and a block override of the gas
 /// limit (snapshot patch, integrations/reth-execution/RETH-SNAPSHOT.md).
-const SIMULATION_GAS_CAP: u64 = 15_000_000;
+const SIMULATION_GAS_CAP: u64 = 100_000;
 const _: () = assert!(SIMULATION_GAS_CAP == SPOOL_LIMITS.max_tx_gas);
 /// Wall-clock budget of one simulation request once it holds a permit. One EVM
-/// run cannot be interrupted, but at 15M gas the slowest measured run (BLAKE2F,
+/// run cannot be interrupted, but at 15M gas (the cap until 2026-11-25) the slowest measured run (BLAKE2F,
 /// 14.9M rounds) took 1.63 s; 5 s lets every single run finish and an honest
 /// estimate of a call near the cap make its first, optimistic and one search run.
 /// The caller is answered when it is spent; `eth_estimateGas` and
@@ -2328,9 +2335,12 @@ mod tests {
             never_includable(&spec, &authenticated(&spec, 1, 0, gas, max_fee, priority, to, input), SPOOL_LIMITS)
         };
         assert_eq!(check(21_000, 2 * GWEI, GWEI, call, vec![]), None);
-        assert_eq!(check(15_000_000, 2 * GWEI, GWEI, call, vec![]), None, "exactly the block budget");
-        // Deferred by every block (15M budget) although below the 30M protocol limit.
-        let above = check(15_000_001, 2 * GWEI, GWEI, call, vec![]).unwrap();
+        assert_eq!(check(100_000, 2 * GWEI, GWEI, call, vec![]), None, "exactly the block budget");
+        // Deferred by every block (100,000 budget, drill R3) although below the 30M protocol limit.
+        let above = check(100_001, 2 * GWEI, GWEI, call, vec![]).unwrap();
+        assert_eq!(above, "exceeds block gas limit: gas limit 100001 above 100000");
+        // The limit that R3 found unprovable is refused, not spooled.
+        assert!(check(15_000_000, 2 * GWEI, GWEI, call, vec![]).is_some());
         assert!(above.starts_with("exceeds block gas limit"), "{above}");
         // Dropped by execution without a fee.
         let low = check(20_999, 2 * GWEI, GWEI, call, vec![]).unwrap();
@@ -2342,15 +2352,33 @@ mod tests {
         assert!(create.contains("needs 53000"), "{create}");
         let tip = check(21_000, 2 * GWEI, 2 * GWEI + 1, call, vec![]).unwrap();
         assert!(tip.starts_with("max priority fee per gas higher"), "{tip}");
-        let initcode = check(14_000_000, 2 * GWEI, GWEI, TxKind::Create, vec![0; 49_153]).unwrap();
+        // The size rules below sit behind the gas rule. With the production budget (100,000 gas) a transaction that
+        // large is refused for its gas first, since its intrinsic gas alone is above the budget; the size rules
+        // themselves are exercised under a budget that lets such a transaction reach them (the pre-R3 15M).
+        let roomy = SpoolLimits { max_tx_gas: 15_000_000, ..SPOOL_LIMITS };
+        let check_roomy = |gas, to, input: Vec<u8>| {
+            never_includable(&spec, &authenticated(&spec, 1, 0, gas, 2 * GWEI, GWEI, to, input), roomy)
+        };
+        let initcode = check_roomy(14_000_000, TxKind::Create, vec![0; 49_153]).unwrap();
         assert!(initcode.starts_with("max initcode size exceeded"), "{initcode}");
         // Larger than one DA batch (114,688 bytes with framing) yet under the 128 KiB envelope cap.
-        let big = check(14_000_000, 2 * GWEI, GWEI, call, vec![0; 120 * 1024]).unwrap();
+        let big = check_roomy(14_000_000, call, vec![0; 120 * 1024]).unwrap();
         assert!(big.starts_with("transaction too large"), "{big}");
         let fits = 114_688 - bloch_l2_evm::data_availability::da_framing_bytes(1);
         let near = authenticated(&spec, 1, 0, 14_000_000, 2 * GWEI, GWEI, call, vec![0; 110 * 1024]);
         assert!(near.raw().len() <= fits);
-        assert_eq!(never_includable(&spec, &near, SPOOL_LIMITS), None);
+        assert_eq!(never_includable(&spec, &near, roomy), None);
+        // Under the production budget the same transactions never reach the spool. The one over a DA batch is
+        // still named by its size (that rule comes first); the others by their gas.
+        let big = check(14_000_000, 2 * GWEI, GWEI, call, vec![0; 120 * 1024]).unwrap();
+        assert!(big.starts_with("transaction too large"), "{big}");
+        for refused in [check(14_000_000, 2 * GWEI, GWEI, TxKind::Create, vec![0; 49_153]), never_includable(&spec, &near, SPOOL_LIMITS)] {
+            let refused = refused.unwrap();
+            assert!(refused.starts_with("exceeds block gas limit"), "{refused}");
+        }
+        // What the budget is for: a plain transfer and the withdraw tool's 100,000-gas call both fit.
+        assert_eq!(check(21_000, 2 * GWEI, GWEI, call, vec![]), None);
+        assert_eq!(check(100_000, 2 * GWEI, GWEI, call, vec![0xab; 68]), None);
     }
 
     #[test]
@@ -2490,7 +2518,7 @@ mod tests {
 
     #[test]
     fn the_simulation_gas_cap_is_the_largest_transaction_the_spool_admits() {
-        assert_eq!(SIMULATION_GAS_CAP, 15_000_000);
+        assert_eq!(SIMULATION_GAS_CAP, 100_000);
         assert_eq!(SIMULATION_GAS_CAP, SPOOL_LIMITS.max_tx_gas);
         // The gateway's proxy_read_timeout (30 s, l2rpc-gateway.conf.in) never fires on a
         // simulation, so it never replays one on the other backend (review 154, G4).
