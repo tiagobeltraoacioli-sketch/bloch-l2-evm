@@ -137,6 +137,8 @@ class Upgrade(unittest.TestCase):
     def test_a_dry_run_changes_nothing(self):
         done = self.upgrade('--dry-run')
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertIn('dry run: nothing was changed', done.stdout)
+        self.assertNotIn('upgraded:', done.stdout)
         self.assertEqual(self.installed(), OLD_RPC)
         self.assertFalse(self.calls.exists())
         self.assertFalse((self.opt / 'previous').exists())

@@ -127,4 +127,5 @@ if ! restart_and_wait; then
   restart_and_wait || die "ROLLED BACK, and $UNIT still does not answer: read journalctl -u $UNIT"
   die "ROLLED BACK to ${PREVIOUS_RPC_SHA256:0:8}…; the RPC answers again. Read journalctl -u $UNIT for why the new binary did not start"
 fi
+[ $DRY = 0 ] || { echo "dry run: nothing was changed; the lines above are what a real run does"; exit 0; }
 echo "upgraded: $OPT/bloch-l2-settled-rpc is ${WANT_RPC:0:8}… (previous ${PREVIOUS_RPC_SHA256:0:8}… kept in $PREV); $UNIT answers on port $PORT"
