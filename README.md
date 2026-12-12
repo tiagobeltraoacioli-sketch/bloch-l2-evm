@@ -268,4 +268,4 @@ Versions published earlier under other terms remain available under those terms.
 granted only by Bloch Inc., in writing. No right to use the names, logos or marks of the project is granted.
 
 `deny.toml` still checks the dependency graph of the root crate, which keeps its licence. Find every file that
-keeps other terms with `git grep -L 'SPDX-License-Identifier: AGPL' -- $(git grep -l 'SPDX-License-Identifier')`.
+carries another identifier with `git grep -l -E 'SPDX-License-Identifier: +(MIT|Apache)'`.
