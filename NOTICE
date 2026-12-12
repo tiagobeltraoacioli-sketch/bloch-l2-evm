@@ -1,0 +1,84 @@
+bloch-l2-evm
+Copyright (C) 2026 Bloch Inc.
+
+This project is free software: you can redistribute it and/or modify it under the terms of the GNU Affero
+General Public License as published by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version (SPDX identifier: AGPL-3.0-or-later). The text of the licence is in the
+file LICENSE. The project is distributed WITHOUT ANY WARRANTY; see the licence for details.
+
+
+How to read the licence of a file
+---------------------------------
+
+1. A file that carries its own SPDX-License-Identifier line is governed by that line.
+2. A file without such a line is governed by this notice: AGPL-3.0-or-later, unless it lies under one of the
+   excepted paths below.
+3. The `license` field of a crate's Cargo.toml states the licence of that crate's own sources. The root
+   Cargo.toml describes the root crate library (src/); the tests and examples beside it carry their own lines.
+
+
+Excepted paths
+--------------
+
+These paths keep the terms stated here. The texts are in LICENSE-MIT and LICENSE-APACHE unless another file is
+named.
+
+Compiled into the proof program. The identity of the built program is fixed outside this repository, so these
+sources are kept byte for byte.
+
+  Cargo.toml (the root manifest) and src/      MIT OR Apache-2.0    the root crate library, a dependency of
+                                                                    the proof program
+  integrations/sp1-execution/guest/            MIT OR Apache-2.0    the proof program
+
+As deployed. Files of the launch kit whose hashes are recorded in deployment/mainnet/GO-LIVE-PINS.sha256; they
+keep their present identifier lines.
+
+  deployment/mainnet/public-rpc/compat/compat.mjs       MIT OR Apache-2.0
+  deployment/mainnet/public-rpc/compat/write.mjs        MIT OR Apache-2.0
+  deployment/mainnet/public-rpc/l2rpc-gateway.js        MIT OR Apache-2.0
+  deployment/mainnet/public-rpc/render.py               MIT OR Apache-2.0
+  deployment/mainnet/withdraw/bloch-l2-withdraw.py      MIT OR Apache-2.0
+  the two example contracts written by
+  deployment/mainnet/public-rpc/compat/foundry.sh       MIT (the lines inside the script that say so)
+
+Recorded by hash. The bytes of these files are recorded in
+deployment/workspace-production-node-gap-report.json and are kept unchanged.
+
+  integrations/production-entrypoint-api/      MIT OR Apache-2.0
+
+Derived from third-party code. These keep the licence and the notices of their origin.
+
+  integrations/reth-execution/src/maintenance/task.rs   MIT OR Apache-2.0    adapted from Reth v2.4.1,
+                                                        crates/transaction-pool/src/maintain.rs; the upstream
+                                                        notice is integrations/reth-execution/third-party/
+                                                        RETH-LICENSE-MIT
+  integrations/reth-execution/reth-snapshot.patch       MIT OR Apache-2.0    a patch to Reth source files,
+                                                        under the licence of the files it changes
+  integrations/reth-execution/third-party/              the upstream notice itself
+
+Third-party material.
+
+  tests/fixtures/kzg/                          Apache-2.0           verification vectors from
+                                                                    ethereum/c-kzg-4844; the text is
+                                                                    tests/fixtures/kzg/LICENSE
+
+Dependencies named in the lock files are not part of this repository and keep their own licences.
+
+
+Earlier versions
+----------------
+
+Versions of this project published earlier under other terms (MIT OR Apache-2.0 for most files) remain
+available under those terms. This notice governs this version and later ones.
+
+
+Other terms
+-----------
+
+Terms other than those above are granted only by Bloch Inc., in writing.
+
+
+Names and marks
+---------------
+
+No right to use the names, logos or marks of the project is granted.

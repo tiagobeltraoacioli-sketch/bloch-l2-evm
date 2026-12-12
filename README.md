@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # bloch-l2-evm
 
 
@@ -246,15 +246,26 @@ lockfile and the pinned toolchain.
 
 ## License
 
-Not one licence for the whole tree; the `SPDX-License-Identifier` line of each file (and `license` in each
-crate's `Cargo.toml`) governs it.
+Copyright (C) 2026 Bloch Inc.
+
+This project is licensed under the GNU Affero General Public License, version 3 or any later version
+(`AGPL-3.0-or-later`): the text is [`LICENSE`](LICENSE), the scope is [`NOTICE`](NOTICE). A file that carries its
+own `SPDX-License-Identifier` line is governed by that line; a file without one is covered by `NOTICE`.
+
+The paths below keep other terms. `NOTICE` gives the reason for each; the decision is recorded in
+[docs/LICENSING.md](docs/LICENSING.md).
 
 | Path | Licence | Text |
 |---|---|---|
-| everything not listed below (the root crate, `docs/`, the other integrations and tools) | MIT OR Apache-2.0 | `LICENSE-MIT`, `LICENSE-APACHE` |
-| `integrations/native-escrow-pq/`, `integrations/native-state-proof/`, `integrations/settlement-recovery/` (separate crates that link the AGPL native Bloch crates), and the files under `deployment/mainnet/` whose header says so (the attestor, replica and `l1_gates.py` tools) | AGPL-3.0-or-later | `LICENSE-AGPL-3.0` |
-| files whose header says `MIT` only (for example `deployment/mainnet/public-rpc/compat/foundry.sh`) | MIT | `LICENSE-MIT` |
-| `tests/fixtures/kzg/` | its own licence | `tests/fixtures/kzg/LICENSE` |
+| `Cargo.toml` and `src/` (the root crate library) and `integrations/sp1-execution/guest/`: compiled into the proof program, whose identity is fixed outside this repository | MIT OR Apache-2.0 | `LICENSE-MIT`, `LICENSE-APACHE` |
+| launch-kit files recorded in `deployment/mainnet/GO-LIVE-PINS.sha256` that carry their own line: `deployment/mainnet/public-rpc/compat/compat.mjs`, `deployment/mainnet/public-rpc/compat/write.mjs`, `deployment/mainnet/public-rpc/l2rpc-gateway.js`, `deployment/mainnet/public-rpc/render.py`, `deployment/mainnet/withdraw/bloch-l2-withdraw.py` | MIT OR Apache-2.0 | `LICENSE-MIT`, `LICENSE-APACHE` |
+| the two example contracts written by `deployment/mainnet/public-rpc/compat/foundry.sh` | MIT | `LICENSE-MIT` |
+| `integrations/production-entrypoint-api/` (its bytes are recorded in `deployment/workspace-production-node-gap-report.json`) | MIT OR Apache-2.0 | `LICENSE-MIT`, `LICENSE-APACHE` |
+| `integrations/reth-execution/src/maintenance/task.rs` and `integrations/reth-execution/reth-snapshot.patch` (derived from Reth) | MIT OR Apache-2.0 | `integrations/reth-execution/third-party/RETH-LICENSE-MIT`, `LICENSE-APACHE` |
+| `tests/fixtures/kzg/` (vectors from ethereum/c-kzg-4844) | Apache-2.0 | `tests/fixtures/kzg/LICENSE` |
 
-The AGPL crates stay outside the portable EVM workspace on purpose, so the root crate keeps its permissive
-licence and dependency set. Find every AGPL file with `git grep -l 'SPDX-License-Identifier: AGPL'`.
+Versions published earlier under other terms remain available under those terms. Terms other than these are
+granted only by Bloch Inc., in writing. No right to use the names, logos or marks of the project is granted.
+
+`deny.toml` still checks the dependency graph of the root crate, which keeps its licence. Find every file that
+keeps other terms with `git grep -L 'SPDX-License-Identifier: AGPL' -- $(git grep -l 'SPDX-License-Identifier')`.
