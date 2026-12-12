@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Chain-specific body storage in the caller's Reth database transaction.
 //! Transactions, headers, canonical mappings and state are stored by their own
 //! providers. Callers must abort the whole transaction after any write error.

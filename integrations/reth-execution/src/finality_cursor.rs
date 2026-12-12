@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Bounded durable candidate accounting, never authority for an RPC finalized tag.
 use crate::BlochProviderFactory;
 use alloy_evm::block::BlockExecutionError;

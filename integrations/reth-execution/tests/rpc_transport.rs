@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Real HTTP requests reach the upstream EthApi over a persisted Bloch genesis.
 use alloy_primitives::{B256, U256};
 use bloch_l2_evm::ChainSpec;

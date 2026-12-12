@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! V2 codec/commitment qualification only; no V2 execution or activation claim.
 use alloy_consensus::{
     proofs::calculate_receipt_root, Eip658Value, Receipt, ReceiptEnvelope, SignableTransaction, TxEip1559, TxEnvelope,

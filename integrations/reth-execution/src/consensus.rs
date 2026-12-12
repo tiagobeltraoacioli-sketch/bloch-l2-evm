@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! V2 header/body/receipt validation using genuine Reth consensus interfaces.
 //! Post-execution trait inputs contain no computed state root. Callers must
 //! separately compare the actual execution root and authenticate L1 inputs.

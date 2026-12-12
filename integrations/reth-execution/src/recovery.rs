@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Re-execute an acknowledged canonical prefix into separate fresh storage.
 use crate::{
     prepare_genesis, validate_and_execute_block, BlochChainSpec, BlochNextBlockEnvCtx, BlochNodeBlock, BlochNodeHeader,

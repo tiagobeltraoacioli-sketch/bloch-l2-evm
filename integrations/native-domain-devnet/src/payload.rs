@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Experimental post-genesis payload: no self-header hash, inclusion or authority.
 use crate::{Error, Reader, SourceAnchor, SourceBatch, MAX_LOCKS, RECORD_BYTES};
 use alloy_primitives::{keccak256, B256};

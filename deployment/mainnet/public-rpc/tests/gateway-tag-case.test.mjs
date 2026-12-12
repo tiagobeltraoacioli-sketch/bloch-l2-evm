@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Audit AUDIT-L1L2-20261123, L2N-10: the settled RPC reads block tags without regard to case, so the gateway
 // must too. A call at "Finalized" or "SAFE" is a finality read: it goes to the backend whose levels are open,
 // not, as a plain read, to the local backend whose levels are closed.

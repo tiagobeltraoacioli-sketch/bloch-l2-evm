@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Local V2 settlement cursor and append-only proof journal.
 //! No native liabilities, native state component, finality or payouts are changed.
 #[cfg(feature = "source-settlement")]

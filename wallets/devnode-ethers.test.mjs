@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Real ethers signing against the explicitly synthetic developer executable.
 // No injected EIP-1193 provider or browser/user-approval compatibility is claimed.
 import test from "node:test";

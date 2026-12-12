@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Automatic adapted Reth pool maintenance over the canonical provider notification stream.
 use crate::{BlochChainSpec, BlochNodeBlock, BlochNodePrimitives};
 use reth_chain_state::CanonStateSubscriptions;

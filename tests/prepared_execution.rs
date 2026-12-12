@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Shared accounting over a mutable-only database, as required by Alloy StateDB.
 use alloy_primitives::{Address, Bytes, TxKind, B256, U256};
 use bloch_l2_evm::{prepare_transaction_effects, ChainSpec, DepositMint, DepositProvenance, L2State};

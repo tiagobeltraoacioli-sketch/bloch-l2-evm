@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Read-only deployment identity for clients with an independently trusted manifest.
 use crate::{BlochBlockchainProvider, BlochChainSpec};
 use alloy_primitives::B256;

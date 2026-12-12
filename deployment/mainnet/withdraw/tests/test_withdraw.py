@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT OR Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Unit tests of bloch-l2-withdraw.py against scripted L1 and L2 RPC servers on loopback. A lying RPC is the point."""
 import contextlib
 import copy

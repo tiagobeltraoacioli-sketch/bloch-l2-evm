@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Real MDBX/static-file commits coupled to the fail-closed lifecycle journal.
 use alloy_primitives::B256;
 use bloch_l2_evm::ChainSpec;

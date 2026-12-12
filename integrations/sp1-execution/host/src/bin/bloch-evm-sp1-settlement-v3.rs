@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Offline qualification harness for the settlement V3 guest.
 //!
 //! Differs from `bloch-evm-sp1-settlement-v2` in exactly two ways: the guest

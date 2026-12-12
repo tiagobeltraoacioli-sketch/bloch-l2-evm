@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 use alloy_primitives::B256;
 use bloch_reth_execution::{
     acknowledge_recovered_runtime, initialize_runtime_record, read_runtime_record, read_runtime_record_with_floor,

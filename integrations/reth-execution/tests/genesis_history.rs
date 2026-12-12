@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Genesis allocation history survives full persistence, reopen and canonical unwind.
 use alloy_primitives::{B256, KECCAK256_EMPTY, U256};
 use bloch_l2_evm::{

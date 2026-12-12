@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Reth storage-compatible transaction and receipt wrappers over the same executor.
 use crate::{
     BlochBlockExecutionCtx, BlochBlockExecutor, BlochContext, BlochEvm, BlochEvmFactory, BlochNodeBlockExecutorFactory,

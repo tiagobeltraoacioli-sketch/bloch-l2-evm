@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Audit AUDIT-L1L2-20261123, finding L2N-01: the settlement statement must
 //! determine the block context. `execute_settlement_statement_v3` (the
 //! deployed `settlement_v3_mainnet` program) accepts a prover-chosen

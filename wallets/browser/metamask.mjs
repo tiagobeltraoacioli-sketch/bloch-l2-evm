@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 import {attachPanel} from './sidepanel.mjs';
 export const PHRASE = 'air antenna begin firm concert unusual speak height knife plastic cigar essay';
 export async function onboard(context, extensionId) {

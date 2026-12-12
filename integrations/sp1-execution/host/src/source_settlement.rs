@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! In-memory coordination of externally trusted source selection and SP1 execution.
 //! This does not persist a combined cursor or activate native consensus rules.
 use crate::{

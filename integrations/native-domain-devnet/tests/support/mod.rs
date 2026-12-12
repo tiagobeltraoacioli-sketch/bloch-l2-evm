@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Synthetic canonical headers for tests; no native finality or escrow authority.
 use alloy_primitives::{Bytes, B256};
 use bloch_l2_evm::l1::{

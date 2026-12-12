@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Read-only proof-input export from a stopped synthetic developer node.
 use alloy_primitives::B256;
 use bloch_l2_evm::ChainSpec;

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Unix single-writer source journal with exact externally retained tip binding.
 //! No repair or acceptance of an unacknowledged suffix is performed.
 use crate::{Error, SourceAnchor, SourceBatch, SourceRegistry, MAX_LOCKS, MAX_SOURCE_BYTES};

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT OR Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Integration tests for the public RPC gateway pair started by tests/pair.sh.
 
   test_gateway.py [--a https://127.0.0.1:19671] [--b https://127.0.0.1:19672] [--raw-tx HEX --sender ADDR]

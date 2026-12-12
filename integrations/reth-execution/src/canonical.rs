@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Serialized canonical extension and publication after durable persistence.
 use crate::{
     execute_next_block, BlochEvmConfig, BlochNextBlockEnvCtx, BlochNodeHeader, BlochNodeTypes, BlochRethTransaction,

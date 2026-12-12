@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Reth configuration and assembly for the explicit tagged V2 domain.
 use crate::{
     BlochBlockExecutionCtx, BlochNodeBlock, BlochNodeBody, BlochNodeHeader, BlochNodePrimitives,

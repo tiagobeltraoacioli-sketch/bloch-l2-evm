@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # Color-Changing Chameleon — feasibility and proposed architecture
 
 Status: **design proposal, 2026-09-08; no bridge or CLI implemented**.

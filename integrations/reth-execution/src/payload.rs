@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Custom V2 payload containers for Reth type integration, not an Engine API.
 use crate::{BlochNodeBlock, BlochNodeBody, BlochNodePrimitives};
 use alloy_eips::{eip4895::Withdrawal, eip7685::Requests};

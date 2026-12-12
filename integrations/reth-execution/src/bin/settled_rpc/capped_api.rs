@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The settled RPC's EthApi with its own simulation gas cap.
 //!
 //! Kept in the binary on purpose: any change to the `bloch-reth-execution` library, even an

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Genuine Alloy block executor over the shared Bloch protocol lifecycle.
 //!
 //! User receipts count user gas only; the block result includes deposit gas.

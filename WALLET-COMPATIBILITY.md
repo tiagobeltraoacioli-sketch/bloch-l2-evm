@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # L2 wallet compatibility and the native L1 boundary
 
 The 2026-09-08 architecture decision assigns standard Ethereum ECDSA accounts

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Durable, fail-closed process lifecycle records for a future node host.
 //!
 //! This records local process state only. It does not authenticate genesis,

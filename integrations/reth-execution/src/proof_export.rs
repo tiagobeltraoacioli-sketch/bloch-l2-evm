@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! A selected persisted block's sparse witness, from the database's state before that block. The state is
 //! accepted only if it hashes to the parent's committed state root, so the cost depends on the state, not the height.
 //! Local selection is trusted; this is not native deposit/finality authentication.

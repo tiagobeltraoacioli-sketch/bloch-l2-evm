@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Exercise the actual njs handler with an in-memory shared dictionary and
 // controlled transport. nginx rendering and live transport have separate tests.
 import assert from 'node:assert/strict';

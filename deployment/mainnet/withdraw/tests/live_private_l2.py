@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT OR Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Withdrawal flow against a real settled RPC over a PRIVATE L2 database. Loopback ports and throwaway keys only.
 
 SYNTHETIC FINALITY, MOCK L1. Real here: the settled RPC binary, blocks and receipts written by

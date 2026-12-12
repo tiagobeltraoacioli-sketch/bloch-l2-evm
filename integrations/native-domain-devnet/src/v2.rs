@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Read-only source selection for V2 execution statements.
 use crate::{Error, SourceAnchor, SourceRegistry, MAX_LOCKS};
 use alloy_primitives::{keccak256, B256};

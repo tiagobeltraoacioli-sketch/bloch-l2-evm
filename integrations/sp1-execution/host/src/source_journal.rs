@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Durable local SP1 execution plus authenticated experimental source selection.
 //! Source trust is supplied by a separately opened exact-tip SourceJournal.
 use crate::{

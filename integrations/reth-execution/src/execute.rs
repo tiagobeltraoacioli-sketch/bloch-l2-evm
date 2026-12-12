@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Construct a fully executed V2 block against one consistent provider snapshot.
 use crate::{
     BlochChainSpec, BlochEvmConfig, BlochNextBlockEnvCtx, BlochNodeBlock, BlochNodeBody, BlochNodeHeader,

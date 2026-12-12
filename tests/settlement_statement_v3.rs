@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Settlement V3 derived from actual stateless re-execution of a block that
 //! carries user transactions (a transfer and a reverting CREATE) plus a deposit.
 use alloy_consensus::{SignableTransaction, TxEip1559, TxEnvelope};

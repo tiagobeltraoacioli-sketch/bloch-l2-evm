@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT OR Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Independent review, round 4: which backend the gateway picks for finality reads and withdrawal proofs.
 
 Real here: nginx, njs, l2rpc-gateway.js, the config render.py writes and the mTLS peer hop. Fake: the two

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Canonical synthetic native ancestry and locally allocated escrow, NOT native funds.
 use crate::fixture::{self, Fixture};
 use alloy_primitives::{Bytes, B256};

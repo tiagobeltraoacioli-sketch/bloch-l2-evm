@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { constants as fsConstants } from "node:fs";
 import { lstat, open, readFile, rename, unlink } from "node:fs/promises";

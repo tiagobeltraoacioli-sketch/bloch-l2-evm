@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Playwright does not expose Chrome sidepanel targets as Page objects. Attach
 // over the same browser's CDP pipe and interact with visible DOM using real input.
 export async function attachPanel(browserSession, targetId) {

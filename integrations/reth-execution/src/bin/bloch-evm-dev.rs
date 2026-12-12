@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Explicitly synthetic, isolated developer service; no L1 derivation or P2P.
 use alloy_consensus::Transaction;
 use alloy_eips::eip2718::Encodable2718;

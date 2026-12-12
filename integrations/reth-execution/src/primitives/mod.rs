@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Reth primitive adapters preserving the canonical Bloch V2 wire identity.
 //! Serde uses bounded canonical RLP bytes for internal transport, not eth_* JSON.
 mod serde_rlp;

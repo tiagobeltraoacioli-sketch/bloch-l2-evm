@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Typed composition from an authenticated source selection to settlement V1.
 //!
 //! This closes a coordinator-side field-copying gap. It remains a dormant host

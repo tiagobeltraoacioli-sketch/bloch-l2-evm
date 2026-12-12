@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Read-only RPC for the natively settled L2 (devnet 700771, mainnet 700770).
 //!
 //! Serves the canonical database written by the settlement worker, opened

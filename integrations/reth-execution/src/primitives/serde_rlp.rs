@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Bounded internal serde representation as canonical RLP bytes.
 use alloy_rlp::{Decodable, Error};
 use serde::de::{Error as _, SeqAccess, Visitor};

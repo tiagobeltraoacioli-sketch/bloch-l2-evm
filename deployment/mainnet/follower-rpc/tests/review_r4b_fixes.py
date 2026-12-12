@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT OR Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Independent re-review, round 4: new ways finality can read wrong or stay closed after the C1-C10 fixes.
 
 Same rig and same limits as review_r4_levels.py: real settled RPC and private DB, synthetic status and log.

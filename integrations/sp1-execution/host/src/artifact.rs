@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Independently selected local block transport for the unchanged developer guest.
 use crate::{invalid, Result};
 use alloy_primitives::B256;

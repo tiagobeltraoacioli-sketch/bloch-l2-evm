@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Actual upstream WebSocket subscriptions against the isolated developer process.
 #![cfg(unix)]
 use alloy_consensus::{SignableTransaction, TxEip1559};

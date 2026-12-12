@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Real ProviderFactory with Bloch types, custom genesis, MDBX and static files.
 use alloy_primitives::{B256, U256};
 use bloch_l2_evm::{node_execution::genesis_v2, node_primitives::NodeBodyV2, ChainSpec};

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Deterministic, synthetic-only inputs with independently executed host expectations.
 //! The signing key is a published fixture. No network or real funds are involved.
 

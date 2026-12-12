@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Portable transport between isolated Reth and SP1 host dependency graphs.
 //! Validation re-executes a witness; it neither verifies a cryptographic proof
 //! nor authenticates canonical block selection or native deposit authority.

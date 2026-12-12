@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // EIP-1193 adapter: pass a user-selected MetaMask/EIP-6963/other EVM provider.
 // This is a client integration, not an RPC server or an L1 signature adapter.
 

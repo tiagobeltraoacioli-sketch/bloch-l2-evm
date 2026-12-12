@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Which L2 network a node binary serves: execution rules, V2 domain and
 //! genesis timestamp, selected once on the command line.
 //!

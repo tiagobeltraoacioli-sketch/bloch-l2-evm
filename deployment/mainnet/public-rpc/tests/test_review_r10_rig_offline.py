@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT OR Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The real-nginx rig's own plumbing, without nginx (review_r10_rig.py R4 gave no verdict in rounds 10 and 11: its
 client timed out and the exception ended the run, and its RSS sampler thread could die on one bad sample and leave
 a stale peak). Loopback only."""

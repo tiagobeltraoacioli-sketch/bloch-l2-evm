@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 use super::*;
 use alloy_primitives::Address;
 use bloch_l2_evm::escrow::{Coin, LockIntent, Outpoint};

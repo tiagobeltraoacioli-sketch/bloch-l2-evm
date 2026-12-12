@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Execution-only cycle benchmark for the settlement V3 guest (no proof).
 //!
 //! usage: bloch-evm-sp1-settlement-v3-bench <transfers|calls|withdrawals> N SETTLEMENT_V3_ELF

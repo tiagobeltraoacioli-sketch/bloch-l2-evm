@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Custom payload identity and bounded transport preserve tagged V2 blocks.
 use alloy_primitives::{Address, Bytes, B256, U256};
 use bloch_l2_evm::{

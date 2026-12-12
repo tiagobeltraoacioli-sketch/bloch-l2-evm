@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Fail-closed composition of canonical database commits and runtime receipts.
 //!
 //! The supplied settlement cursor is a host trust input. This module compares and

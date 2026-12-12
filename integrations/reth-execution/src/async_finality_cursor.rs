@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Bounded asynchronous settlement candidate data, never RPC finality authority.
 use alloy_evm::block::BlockExecutionError;
 use alloy_primitives::{keccak256, B256};

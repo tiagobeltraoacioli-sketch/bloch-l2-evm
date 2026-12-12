@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // Independent review, round 10: l2rpc-gateway.js under node, against a model of the njs 0.8.2 API.
 //
 //   node --test tests/review_r10_gateway.mjs

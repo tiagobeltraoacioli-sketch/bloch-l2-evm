@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: MIT OR Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """render.py checks for review 154's G6 and G8 (no nginx needed).
 
 G6: the outbound peer hop is a unix socket in --hop-dir, never a TCP listener, and the peer

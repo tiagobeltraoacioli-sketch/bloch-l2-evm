@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Signed developer workflow over real loopback HTTP and upstream Reth handlers.
 //! Funding is synthetic; the canonical coordinator persists blocks and notifies pool maintenance.
 //! NoopNetwork is a test fixture; this does not claim an autonomous or P2P node.

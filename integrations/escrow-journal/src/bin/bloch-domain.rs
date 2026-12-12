@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Local operator CLI. Trusted L1 files must come from an independent authenticator.
 use alloy_primitives::B256;
 use bloch_escrow_journal::{Journal, JournalError, JournalHead, RecoveryLimits, MAX_RECORD_BYTES};

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Reth EthApi construction using Bloch's canonical provider, pool and V2 RPC types.
 use crate::{
     rpc_types::{BlochHeaderConverter, BlochRpcTypes},

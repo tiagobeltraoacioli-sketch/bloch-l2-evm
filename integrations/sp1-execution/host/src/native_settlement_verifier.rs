@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Real, dormant SP1 Groth16 verifier for the native-settlement V1 boundary.
 //!
 //! This module implements only deterministic proof verification. It does not

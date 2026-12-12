@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! L2 → L1 withdrawal outbox (M4): the predeploy's call rules, the committed
 //! tree, the burn out of the L2 supply, stateless re-execution and the shared
 //! leaf/tree vectors (`tests/fixtures/l2-withdrawal-v1`).

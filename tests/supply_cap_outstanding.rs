@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Audit AUDIT-L1L2-20261123, finding L2N-02: the deposit cap of the deployed
 //! rules bounds the gross, lifetime sum of minted deposits, which withdrawals
 //! never lower, so the first deposit after cumulative deposits reach the L1

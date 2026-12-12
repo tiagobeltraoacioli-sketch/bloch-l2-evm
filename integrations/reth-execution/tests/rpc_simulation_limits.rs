@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The simulation gas cap holds on every gas path of `eth_call`, `eth_estimateGas` and
 //! `eth_createAccessList` (explicit gas, caller allowance, block override of the gas limit), and
 //! repeated EVM runs stop at the simulation time budget (reth snapshot patch, RETH-SNAPSHOT.md).

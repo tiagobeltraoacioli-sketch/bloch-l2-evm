@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Actual Reth traits and bounded adapters retain the portable V2 wire identity.
 use alloy_consensus::{BlockHeader as _, EthereumReceipt, ReceiptEnvelope, SignableTransaction, TxEip1559};
 use alloy_eips::eip2718::{Decodable2718, Encodable2718};

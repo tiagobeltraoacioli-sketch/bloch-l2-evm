@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Compose the experimental mapping with the existing real EVM verifier.
 //! The source commitment remains explicitly trusted synthetic input.
 mod support;

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Re-run the portable signed boundary against the host's unified dependency graph.
 //!
 //! Reth storage enables Alloy's secp256k1 recovery backend alongside k256.

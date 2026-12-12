@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Phase atomicity on a mutable-only, caller-owned provisional database.
 use alloy_primitives::{Address, Bytes, TxKind, B256, U256};
 use bloch_l2_evm::{

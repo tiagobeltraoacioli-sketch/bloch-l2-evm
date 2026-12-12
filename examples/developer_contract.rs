@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Local signed contract lifecycle with synthetic funding and L1 context.
 //! Run: cargo run --offline --locked --example developer_contract
 use alloy_consensus::{SignableTransaction, TxEip1559, TxEnvelope};

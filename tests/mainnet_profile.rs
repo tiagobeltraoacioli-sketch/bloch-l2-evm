@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! The mainnet execution profile (chain id 700770) on the V2 node path:
 //! chain-id separation from the devnets, BLOCKHASH over the last 256 L2
 //! blocks, and a block gas budget that holds a ~3.9M-gas contract creation

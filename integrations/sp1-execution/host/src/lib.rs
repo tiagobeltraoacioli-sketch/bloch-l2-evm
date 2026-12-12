@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Local SP1 verification and synthetic V2 settlement coordination.
 //!
 //! Neither proof validity nor this local journal authenticates native deposits,

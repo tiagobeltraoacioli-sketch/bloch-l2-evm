@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Durable source-bound Groth16 settlement V2 coordination.
 //!
 //! This journal is deliberately distinct from the legacy Core-proof journal.

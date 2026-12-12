@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 const ATTESTATION_FORMAT = "bloch-l2-finality-attestation-v1";
 const ENVELOPE_FORMAT = "bloch-l2-finality-envelope-v1";

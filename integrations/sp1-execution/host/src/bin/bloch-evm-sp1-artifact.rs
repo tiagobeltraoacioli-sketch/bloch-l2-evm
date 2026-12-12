@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Local artifact acceptance; selected canonical exports are not native authority.
 use bloch_evm_sp1_host::{
     artifact::load_selected_artifact,

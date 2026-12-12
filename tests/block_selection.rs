@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Deterministic V2 block selection (`produce extend --txs`): limits,
 //! overflow left for the next block, invalid candidates dropped with a reason,
 //! deposits first, and an order that depends only on the candidate set.

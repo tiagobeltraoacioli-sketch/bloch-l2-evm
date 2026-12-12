@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Real revm context with Bloch's committed block-hash source.
 use alloy_evm::eth::EthEvmContext;
 use alloy_primitives::{Address, Log, B256, U256};

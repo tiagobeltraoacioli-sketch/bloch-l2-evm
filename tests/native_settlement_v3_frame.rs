@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Cross-repository conformance for the native settlement V3 transaction frame.
 //!
 //! The SAME vector is rebuilt independently by the native repository

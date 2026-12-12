@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Testes de regressão da auditoria profunda (ver `AUDITORIA-L2.md`).
 //!
 //! Cada módulo corresponde a um achado (C01..C31). Todos os achados (P0, P1 e

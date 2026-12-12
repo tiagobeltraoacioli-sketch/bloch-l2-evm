@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # Auditoria profunda — `bloch-l2-evm` (camada de execução do Bloch EVM L2)
 
 > **Revisão posterior:** [SECURITY-AUDIT-2026-09-07.md](SECURITY-AUDIT-2026-09-07.md)

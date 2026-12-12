@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 //! Derive the exact V2 genesis identity from a canonical frozen input artifact.
 
 use alloy_primitives::B256;

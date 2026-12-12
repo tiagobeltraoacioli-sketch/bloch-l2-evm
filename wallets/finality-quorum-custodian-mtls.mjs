@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { X509Certificate } from "node:crypto";
 import { createServer, request as httpsRequest } from "node:https";
