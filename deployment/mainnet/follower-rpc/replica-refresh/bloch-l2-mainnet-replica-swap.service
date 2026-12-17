@@ -1,0 +1,23 @@
+# Bloch L2 MAINNET replica: the only privileged step of the refresh. Started after every successful run of
+# bloch-l2-mainnet-replica-refresh.service, and skipped unless that run left a checked candidate (refresh/ready).
+# Stops the settled RPC, renames canonical -> canonical.auto-prev-<UTC time> and canonical.auto-next -> canonical,
+# starts the RPC and checks its head. A wrong head puts the previous database back and writes refresh/halt.
+# An RPC unit that is not active is left alone: the candidate waits.
+[Unit]
+Description=Bloch L2 mainnet replica database swap (under a stopped settled RPC)
+ConditionPathExists=/var/lib/bloch-l2-mainnet-replica/refresh/ready
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /opt/bloch/l2-mainnet-replica-refresh/replica_refresh.py swap --replica-dir /var/lib/bloch-l2-mainnet-replica --follower-dir /var/lib/bloch-l2-mainnet-follower --rpc-url http://127.0.0.1:18955 --rpc-unit bloch-l2-mainnet-rpc.service
+TimeoutStartSec=900
+ReadWritePaths=/var/lib/bloch-l2-mainnet-replica
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost
+LimitCORE=0

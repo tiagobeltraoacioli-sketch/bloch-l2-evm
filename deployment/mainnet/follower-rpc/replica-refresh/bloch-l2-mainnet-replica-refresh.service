@@ -1,0 +1,57 @@
+# Bloch L2 MAINNET replica (follower-rpc host without a settler): rebuild the L2 database from this host's own
+# verified L1 blocks and, when the settled chain grew, leave it ready for bloch-l2-mainnet-replica-swap.service.
+# Unprivileged, no network. It never touches the served directory `canonical`.
+#
+# State:   /var/lib/bloch-l2-mainnet-replica/refresh  (ready, generation, seen-tip, halt, lock)
+# Log:     journalctl -u bloch-l2-mainnet-replica-refresh -u bloch-l2-mainnet-replica-swap
+# Stopped: a file refresh/halt means a swap was rolled back. Read its reason, then remove the file to resume.
+# Off:     systemctl disable --now bloch-l2-mainnet-replica-refresh.timer
+[Unit]
+Description=Bloch L2 mainnet replica database refresh (reconstruct from L1 data)
+After=bloch-l2-mainnet-follower.service
+OnSuccess=bloch-l2-mainnet-replica-swap.service
+
+[Service]
+Type=oneshot
+User=bloch-l2-mainnet-replica
+Group=bloch-l2-mainnet-replica
+UMask=0022
+ExecStart=/usr/bin/python3 -I /opt/bloch/l2-mainnet-replica-refresh/replica_refresh.py build --replica-dir /var/lib/bloch-l2-mainnet-replica --follower-dir /var/lib/bloch-l2-mainnet-follower --produce /opt/bloch/l2-mainnet-tools/bloch-l2-produce-dev --produce-sha256 598873aef6770002297a710387969218dd7d684ea8e9d8bdcf067d43123b37db
+TimeoutStartSec=3600
+ReadWritePaths=/var/lib/bloch-l2-mainnet-replica
+# The served database stays read-only for this stage: only the swap unit renames it.
+ReadOnlyPaths=/var/lib/bloch-l2-mainnet-follower -/var/lib/bloch-l2-mainnet-replica/canonical
+InaccessiblePaths=-/var/lib/bloch-l2-mainnet-rpc -/var/lib/bloch-l2-mainnet-replica/txpool
+PrivateNetwork=true
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RemoveIPC=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=
+AmbientCapabilities=
+LimitCORE=0
+MemorySwapMax=0
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+MemoryHigh=2G
+MemoryMax=3G
+CPUQuota=100%
+TasksMax=128
+Nice=10

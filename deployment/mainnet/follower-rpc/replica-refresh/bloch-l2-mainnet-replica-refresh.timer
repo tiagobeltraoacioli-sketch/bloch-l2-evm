@@ -1,0 +1,12 @@
+# One finalized L1 epoch is 16 minutes of 30 s slots. A run that finds nothing new changes nothing.
+[Unit]
+Description=Bloch L2 mainnet replica database refresh timer
+
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=5min
+AccuracySec=30s
+Unit=bloch-l2-mainnet-replica-refresh.service
+
+[Install]
+WantedBy=timers.target
