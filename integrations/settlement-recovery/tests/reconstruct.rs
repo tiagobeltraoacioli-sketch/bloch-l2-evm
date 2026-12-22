@@ -187,6 +187,7 @@ fn settlement(block: &Produced, inbox_count: u64) -> PosTransaction {
         proof_policy: [3; 32],
         statement: statement.encode().to_vec(),
         proof: [0; 356],
+        authorization: None,
     }))
 }
 
