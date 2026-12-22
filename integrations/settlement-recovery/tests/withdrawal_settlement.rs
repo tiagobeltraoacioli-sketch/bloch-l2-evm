@@ -133,8 +133,9 @@ fn produced_withdrawals_settle_under_the_native_rule_and_prove_natively() {
         assert_eq!(statement.withdrawal_count, block["withdrawal_count"].as_u64().unwrap());
 
         // Framed as the native async settlement and decoded by the native codec.
-        let frame = Settlement { proof_policy: [3; 32], statement: statement.encode().to_vec(), proof: [1; 356] }
-            .encode_async();
+        let frame =
+            Settlement { proof_policy: [3; 32], statement: statement.encode().to_vec(), proof: [1; 356], authorization: None }
+                .encode_async();
         let native = Settlement::decode_async(&frame).unwrap();
         let added = withdrawal::check_successor(previous.as_deref(), &native.statement).unwrap();
         assert_eq!(added.is_some(), number == 2, "block {number}");

@@ -86,6 +86,7 @@ fn rebuild_must_derive_the_inbox_height_the_native_chain_committed() {
         proof_policy: [3; 32],
         statement: statement.encode().to_vec(),
         proof: [0; 356],
+        authorization: None,
     }));
     // Chain order from native genesis, as a follower store holds it. Slots
     // start at the flag day minus OFFSET, so the deposit's block is L2 height

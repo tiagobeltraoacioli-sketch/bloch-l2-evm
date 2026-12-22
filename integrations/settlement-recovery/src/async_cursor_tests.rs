@@ -136,6 +136,9 @@ impl Fixture {
                 // Deliberately invalid as a cryptographic proof. This fixture
                 // tests only the consumer's storage and correspondence checks.
                 proof: [9; bloch_pos_committee::l2_settlement::PROOF_BYTES],
+                // No settler authorization trailer: the wire form every
+                // settlement has had so far.
+                authorization: None,
             };
             previous_settlement = tx.commitment().into();
             transactions.push(tx.encode_async());

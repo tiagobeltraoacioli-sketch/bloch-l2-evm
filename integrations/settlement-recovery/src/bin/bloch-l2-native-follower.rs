@@ -45,8 +45,7 @@ use alloy_primitives::{hex, B256};
 use bloch_pos_committee::interfaces::{ProposalEnvelope, StateReader};
 use bloch_pos_node::codec;
 use bloch_settlement_recovery::{
-    history::load_native_manifest,
-    history::load_flag_day_manifest,
+    history::{install_flag_day_epoch_lockup, load_flag_day_manifest, load_native_manifest},
     mainnet,
     native::{IncrementalNativeVerifierV1, NativeBlockLimitsV1, NativeGenesisTrustV1, NativeReplayBlockV1},
 };
@@ -323,8 +322,19 @@ fn run(o: &Options) -> Result<(), String> {
         let (policy, attestor_set) = mainnet::flag_day_policy(o.pin)
             .ok_or_else(|| format!("a funded manifest must be the Genesis-4 mainnet ({})", mainnet::MAINNET_NETWORK))?;
         let started = SystemTime::now();
-        let (_, genesis) = load_flag_day_manifest(&o.manifest, o.carryover.as_deref(), o.pin, 1_048_576)
+        let (manifest, genesis) = load_flag_day_manifest(&o.manifest, o.carryover.as_deref(), o.pin, 1_048_576)
             .map_err(|e| e.to_string())?;
+        // The loader has installed the legacy outpoint set of the epoch
+        // lockup. Asked again here (the install is idempotent) for the line
+        // the node prints at boot, so the operator reads the same words on
+        // both, and as a second refusal to replay without the set.
+        match install_flag_day_epoch_lockup(&manifest).map_err(|e| e.to_string())? {
+            Some(line) => eprintln!("native follower: {line}"),
+            None => eprintln!("native follower: epoch lockup: this network locks no legacy outpoints"),
+        }
+        if !bloch_pos_committee::lockup::legacy_outpoints_ready(Some(o.pin.0)) {
+            return Err("epoch lockup: the legacy outpoint set is not in place; replay would refuse every carried-form spend".into());
+        }
         let trust = NativeGenesisTrustV1 { state_root: genesis.state_root().into(), settlement_policy: policy };
         eprintln!(
             "native follower: flag-day genesis {} state root {} loaded in {:?}",

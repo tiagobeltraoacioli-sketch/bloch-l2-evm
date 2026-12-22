@@ -9,11 +9,12 @@ use alloy_primitives::B256;
 use bloch_l2_evm::native_settlement::SettlementPolicyV1;
 use bloch_pos_committee::{
     interfaces::{ProposalEnvelope, StateReader},
+    params::EPOCH_LOCKUP_ACTIVATION_EPOCH,
     transition::CommittedState,
 };
 use bloch_pos_node::{
     codec,
-    genesis::{Manifest, ManifestFormat},
+    genesis::{epoch_lockup_boot_check, Manifest, ManifestFormat},
 };
 use std::{
     collections::BTreeSet,
@@ -255,6 +256,9 @@ pub fn load_native_manifest(
 /// independent pin. A manifest committing to a carryover needs the matching
 /// snapshot (decompressed TSV); it is checked against the manifest's
 /// commitment by the native loader, so it adds no trust.
+///
+/// The carried outpoints are then handed to the native epoch-lockup rule
+/// ([`install_flag_day_epoch_lockup`]), as the node does at every boot.
 pub fn load_flag_day_manifest(
     manifest_path: &Path,
     carryover_path: Option<&Path>,
@@ -291,11 +295,37 @@ pub fn load_flag_day_manifest(
         (None, Some(_)) => return Err(E::Encoding("the manifest commits to no carryover")),
         (None, None) => {}
     }
+    install_flag_day_epoch_lockup(&manifest)?;
     let genesis = manifest.genesis_state();
     if genesis.l2_settlement().is_some() {
         return Err(E::Encoding("genesis already configures the L2"));
     }
     Ok((manifest, genesis))
+}
+
+/// Hand the carried outpoints of `manifest` to the native epoch-lockup rule
+/// (`bloch_pos_committee::lockup`), exactly as the node does at every boot:
+/// `Manifest::install_epoch_lockup`, judged by `epoch_lockup_boot_check`
+/// against the gate this build was compiled with. Call it after the carryover
+/// snapshot was ingested. Returns the node's own boot line; `None` on a
+/// network whose schedule locks no legacy outpoints.
+///
+/// Whoever replays the native transition needs this. The legacy class of the
+/// lockup is a set of outpoints, and the rule asks it on every spend. Without
+/// the set the rule cannot tell a legacy outpoint from any other output in
+/// carried form (20-byte key hash, 12 zero bytes: the form every wallet
+/// output has), so from the gate epoch on it refuses them all (fail closed).
+/// A process in that state halts on the first ordinary wallet transfer the
+/// network accepts. That is what stopped every follower of the release built
+/// without this call, on mainnet block 328,372 (2026-12-22, epoch 11,712):
+/// `Transition { block: 328372, reason: "Transfer(0, LockedInput)" }`.
+///
+/// The rule accepts exactly the set its schedule pins (count and digest), so
+/// this adds no trust: it can only succeed with the right set or fail. With
+/// the gate armed a failure is an error here, as it stops the node's boot.
+pub fn install_flag_day_epoch_lockup(manifest: &Manifest) -> Result<Option<String>, NativeHistoryErrorV1> {
+    epoch_lockup_boot_check(manifest.install_epoch_lockup(), EPOCH_LOCKUP_ACTIVATION_EPOCH)
+        .map_err(|_| NativeHistoryErrorV1::Encoding("epoch lockup: the legacy outpoint set was not installed"))
 }
 
 fn open_at(directory: &File, name: &OsStr, flags: libc::c_int) -> Result<File, NativeHistoryErrorV1> {
