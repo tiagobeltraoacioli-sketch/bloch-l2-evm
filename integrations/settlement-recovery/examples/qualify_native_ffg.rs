@@ -195,6 +195,7 @@ fn main() {
         proof_policy: p.proof_policy.0,
         statement: fs::read(root.join("canonical.values")).unwrap().try_into().unwrap(),
         proof: fs::read(root.join("canonical.proof")).unwrap().try_into().unwrap(),
+        authorization: None,
     };
     let (settlement, pre) = build(
         &pre,
